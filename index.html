@@ -7,7 +7,12 @@
 <meta name="description" content="Ryan Cosmesi ti invita alla Corporate Business Dinner · 2nd Edition · 11 dicembre 2026">
 <meta property="og:title" content="Hai ricevuto un invito ✉️">
 <meta property="og:description" content="Ryan Cosmesi · Corporate Business Dinner · 2nd Edition · 11 dicembre 2026">
-<meta property="og:image" content="anteprima.jpg">
+<meta property="og:image" content="https://tomlab3d.github.io/Invito/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://tomlab3d.github.io/Invito/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EFE6D8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -360,7 +365,7 @@ if (nome) {
 $("btnMappa").href = EVENTO.mappa;
 if (EVENTO.whatsapp) {
   const testo = `Ciao! Confermo la mia presenza alla Corporate Business Dinner · 2nd Edition dell'11 dicembre.${nome ? " – " + nome : ""}`;
-  $("btnConferma").href = `https://wa.me/${EVENTO.whatsapp}?text=${encodeURIComponent(testo)}`;
+  $("btnConferma").href = `https://api.whatsapp.com/send?phone=${EVENTO.whatsapp}&text=${encodeURIComponent(testo)}`;
   $("btnConferma").style.display = "";
 }
 $("btnCalendario").addEventListener("click", () => {

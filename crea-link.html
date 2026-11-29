@@ -42,7 +42,7 @@
 <script>
   const base = new URL("./", location.href).href;
   const linkPer = (n) => base + "?per=" + encodeURIComponent(n);
-  const msg = (n) => `Ciao ${n.split(" ")[0]}! 🎉 Sei invitato alla Corporate Business Dinner · 2nd Edition di Ryan Cosmesi. Aprilo qui 👉 ${linkPer(n)}`;
+  const msg = (n) => `Ciao ${n.split(" ")[0]}! Sei invitato alla Corporate Business Dinner - 2nd Edition di Ryan Cosmesi.\nApri il tuo invito qui:\n${linkPer(n)}`;
   const lista = document.getElementById("lista");
   let ultimi = [];
 
@@ -59,7 +59,7 @@
       const copia = document.createElement("button"); copia.className = "sec"; copia.textContent = "Copia link";
       copia.onclick = () => navigator.clipboard.writeText(linkPer(n)).then(() => { copia.textContent = "Copiato ✓"; setTimeout(() => copia.textContent = "Copia link", 1500); });
       const wa = document.createElement("a"); wa.className = "btn wa"; wa.target = "_blank"; wa.rel = "noopener";
-      wa.textContent = "Invia su WhatsApp"; wa.href = "https://wa.me/?text=" + encodeURIComponent(msg(n));
+      wa.textContent = "Invia su WhatsApp"; wa.href = "https://api.whatsapp.com/send?text=" + encodeURIComponent(msg(n));
       const apri = document.createElement("a"); apri.className = "btn sec"; apri.target = "_blank"; apri.textContent = "Anteprima"; apri.href = linkPer(n);
       az.append(copia, wa, apri);
       li.append(b, c, az);
