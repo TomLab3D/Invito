@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Crea link invito</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --navy: #0C1B33; --rame: #C9824F; --carta: #F7F1E6; --bordo: #D5C4A8; --soft: #4A5368; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #EFE6D8; color: var(--navy); font-family: "Montserrat", sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 28px 16px 60px; }
+  h1 { font-family: "Cinzel", serif; font-weight: 500; letter-spacing: .1em; font-size: 24px; margin: 0 0 6px; }
+  p { color: var(--soft); line-height: 1.5; font-size: 15px; margin: 0 0 16px; }
+  textarea { width: 100%; min-height: 180px; padding: 14px; font: inherit; font-size: 16px; border: 1px solid var(--bordo); background: var(--carta); border-radius: 4px; color: var(--navy); }
+  button, .btn { font: inherit; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--navy); background: var(--navy); color: var(--carta); padding: 12px 16px; border-radius: 3px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+  .sec { background: transparent; color: var(--navy); }
+  .riga-azioni { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 26px; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  li { background: var(--carta); border: 1px solid var(--bordo); border-radius: 4px; padding: 12px 14px; }
+  li b { display: block; font-weight: 500; margin-bottom: 4px; }
+  li code { display: block; font-size: 12px; color: var(--soft); word-break: break-all; margin-bottom: 10px; }
+  li .azioni { display: flex; gap: 8px; flex-wrap: wrap; }
+  li .azioni > * { flex: 1 1 140px; padding: 10px; font-size: 12px; }
+  .wa { background: #1FA855; border-color: #1FA855; }
+  .vuoto { color: var(--soft); font-style: italic; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Crea i link dell'invito</h1>
+  <p>Scrivi un nome per riga. Per ogni persona ottieni un link personale: aprendolo vedrà la busta con il proprio nome.</p>
+  <textarea id="nomi" placeholder="Mario Rossi&#10;Giulia Esposito&#10;Antonio De Luca"></textarea>
+  <div class="riga-azioni">
+    <button id="genera">Genera link</button>
+    <button class="sec" id="copiaTutti">Copia tutti</button>
+    <a class="btn sec" href="./" target="_blank">Vedi invito generico</a>
+  </div>
+  <ul id="lista"><li class="vuoto">I link compariranno qui.</li></ul>
+</div>
+<script>
+  const base = new URL("./", location.href).href;
+  const linkPer = (n) => base + "?per=" + encodeURIComponent(n);
+  const msg = (n) => `Ciao ${n.split(" ")[0]}! 🎉 Sei invitato alla Corporate Business Dinner · 2nd Edition di Ryan Cosmesi. Aprilo qui 👉 ${linkPer(n)}`;
+  const lista = document.getElementById("lista");
+  let ultimi = [];
+
+  function genera() {
+    const nomi = document.getElementById("nomi").value.split("\n").map((s) => s.trim()).filter(Boolean);
+    ultimi = nomi;
+    lista.innerHTML = "";
+    if (!nomi.length) { lista.innerHTML = '<li class="vuoto">Nessun nome inserito.</li>'; return; }
+    for (const n of nomi) {
+      const li = document.createElement("li");
+      const b = document.createElement("b"); b.textContent = n;
+      const c = document.createElement("code"); c.textContent = linkPer(n);
+      const az = document.createElement("div"); az.className = "azioni";
+      const copia = document.createElement("button"); copia.className = "sec"; copia.textContent = "Copia link";
+      copia.onclick = () => navigator.clipboard.writeText(linkPer(n)).then(() => { copia.textContent = "Copiato ✓"; setTimeout(() => copia.textContent = "Copia link", 1500); });
+      const wa = document.createElement("a"); wa.className = "btn wa"; wa.target = "_blank"; wa.rel = "noopener";
+      wa.textContent = "Invia su WhatsApp"; wa.href = "https://wa.me/?text=" + encodeURIComponent(msg(n));
+      const apri = document.createElement("a"); apri.className = "btn sec"; apri.target = "_blank"; apri.textContent = "Anteprima"; apri.href = linkPer(n);
+      az.append(copia, wa, apri);
+      li.append(b, c, az);
+      lista.append(li);
+    }
+  }
+  document.getElementById("genera").onclick = genera;
+  document.getElementById("copiaTutti").onclick = () => {
+    if (!ultimi.length) genera();
+    const testo = ultimi.map((n) => `${n}: ${linkPer(n)}`).join("\n");
+    navigator.clipboard.writeText(testo).then(() => alert("Link copiati negli appunti"));
+  };
+</script>
+</body>
+</html>
